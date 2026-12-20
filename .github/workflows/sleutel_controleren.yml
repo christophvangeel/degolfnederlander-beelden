@@ -1,0 +1,37 @@
+name: Instagram-sleutel controleren
+
+# Kijkt alleen of de sleutel werkt voor @degolfnederlander. Post niets.
+on:
+  push:
+  schedule:
+    - cron: "17 5 * * 1"   # elke maandag
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controleren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: "@degolfnederlander"
+        run: |
+          if [ -z "$INSTAGRAM_TOKEN" ]; then
+            echo "::error::Secret INSTAGRAM_TOKEN ontbreekt nog in deze repo"
+            exit 1
+          fi
+          case "$INSTAGRAM_TOKEN" in
+            EAA*)
+              if [ -z "$IG_USER_ID" ]; then
+                echo "Facebook-sleutel zonder repo-variabele IG_USER_ID. Accounts waar de sleutel bij kan:"
+                python3 instagram_post.py . --accounts
+                echo "::error::Zet het id van @degolfnederlander hierboven als repo-variabele IG_USER_ID"
+                exit 1
+              fi ;;
+          esac
+          python3 instagram_post.py . --alleen-sleutel
