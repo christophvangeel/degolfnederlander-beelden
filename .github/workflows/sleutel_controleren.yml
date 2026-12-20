@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 5
     env:
       INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
-      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      IG_USER_ID: ${{ vars.IG_USER_ID || '17841444652889578' }}
     steps:
       - uses: actions/checkout@v5
       - name: "@degolfnederlander"

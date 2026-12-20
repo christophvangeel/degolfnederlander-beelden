@@ -24,17 +24,16 @@ GitHub-app → deze repo → **Actions** → **Instagram posten** → **Run work
 
 ## Sleutel en account koppelen
 
-Zoals bij @degolfbelg (Instagram-login, zonder Facebook-pagina):
+Zoals bij @degolfbelg (Meta-app `degolfbelg-poster`, API setup with Unified login, geen Facebook-pagina):
 
 1. Instagram-account `degolfnederlander` professioneel maken (creator of bedrijf).
-2. Meta App Dashboard → `degolfbelg-poster` → App-rollen: `degolfnederlander` als **Instagram Tester** toevoegen en
-   de uitnodiging aanvaarden in Instagram (Instellingen → Apps en websites → Uitnodigingen voor testers).
-3. In de app bij de Instagram-API-instellingen **Generate token** voor `degolfnederlander` en die sleutel als secret
-   `INSTAGRAM_TOKEN` in deze repo zetten (Settings → Secrets and variables → Actions).
-4. **Instagram-sleutel controleren** draaien: toont `@degolfnederlander` en zijn id.
-
-Met een Instagram-sleutel (IG...) is geen account-id nodig. Alleen bij een Facebook-sleutel (EAA...) ook de
-repo-variabele `IG_USER_ID`.
+2. Meta-app → App-rollen: `degolfnederlander` als **Instagram Tester** toevoegen en de uitnodiging aanvaarden op
+   instagram.com/accounts/manage_access (tabblad Uitnodigingen voor testers; lukte op 20 dec 2026 via de gsm-browser).
+3. Meta-app → Use cases → Instagram API → **API setup with Unified login** → Generate access tokens →
+   **Generate token** naast degolfnederlander, als secret `INSTAGRAM_TOKEN` in deze repo zetten.
+   Die sleutel begint met `EAA`.
+4. Het account-id van @degolfnederlander is **17841444652889578** (staat in dezelfde lijst) en zit al in de
+   workflows; de repo-variabele `IG_USER_ID` kan het overschrijven.
 
 **Instagram-sleutel controleren** draait elke maandag en bij elke push en post niets.
 

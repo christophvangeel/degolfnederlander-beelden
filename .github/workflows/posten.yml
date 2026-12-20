@@ -25,9 +25,8 @@ jobs:
     timeout-minutes: 20
     env:
       INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
-      # Id van @degolfnederlander: repo-variabele IG_USER_ID. Nodig bij een Facebook-sleutel (EAA...),
-      # niet bij een Instagram-sleutel (IG...): dan vindt het script het account zelf.
-      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      # Id van @degolfnederlander (17841444652889578, uit de Meta-app; te overschrijven met de repo-variabele IG_USER_ID).
+      IG_USER_ID: ${{ vars.IG_USER_ID || '17841444652889578' }}
       MAP: ${{ inputs.map }}
     steps:
       - uses: actions/checkout@v5
