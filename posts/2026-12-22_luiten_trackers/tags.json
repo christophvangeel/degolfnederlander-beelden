@@ -2,7 +2,6 @@
  "1": [{"username": "joostluitenofficial", "x": 0.35, "y": 0.255}],
  "2": [{"username": "joostluitenofficial", "x": 0.35, "y": 0.77}],
  "3": [{"username": "joostluitenofficial", "x": 0.35, "y": 0.255}],
- "4": [{"username": "joostluitenofficial", "x": 0.35, "y": 0.466},
-       {"username": "larsvandervight", "x": 0.35, "y": 0.53},
-       {"username": "dariusvandriel", "x": 0.35, "y": 0.593}]
+ "4": [{"username": "joostluitenofficial", "x": 0.3, "y": 0.561}],
+ "5": [{"username": "joostluitenofficial", "x": 0.35, "y": 0.466}, {"username": "larsvandervight", "x": 0.35, "y": 0.53}, {"username": "dariusvandriel", "x": 0.35, "y": 0.593}]
 }
