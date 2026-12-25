@@ -1,0 +1,56 @@
+{
+ "1": [
+  {
+   "username": "annesterregolf",
+   "x": 0.411,
+   "y": 0.318
+  },
+  {
+   "username": "rosanneboere",
+   "x": 0.342,
+   "y": 0.383
+  },
+  {
+   "username": "dewiweber",
+   "x": 0.317,
+   "y": 0.448
+  },
+  {
+   "username": "romymeekers",
+   "x": 0.338,
+   "y": 0.709
+  },
+  {
+   "username": "annievdam",
+   "x": 0.336,
+   "y": 0.84
+  }
+ ],
+ "2": [
+  {
+   "username": "dewiweber",
+   "x": 0.18,
+   "y": 0.347
+  },
+  {
+   "username": "annesterregolf",
+   "x": 0.303,
+   "y": 0.466
+  },
+  {
+   "username": "annievdam",
+   "x": 0.204,
+   "y": 0.584
+  },
+  {
+   "username": "romymeekers",
+   "x": 0.207,
+   "y": 0.703
+  },
+  {
+   "username": "rosanneboere",
+   "x": 0.212,
+   "y": 0.821
+  }
+ ]
+}
