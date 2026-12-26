@@ -1,49 +1,66 @@
 {
  "1": [
   {
-   "username": "dennykloeth",
-   "x": 0.328,
-   "y": 0.316
-  },
-  {
-   "username": "driessen.bjorn",
-   "x": 0.338,
-   "y": 0.376
-  },
-  {
-   "username": "pieter_werner21",
-   "x": 0.333,
-   "y": 0.436
-  },
-  {
-   "username": "deanjanssens_",
-   "x": 0.343,
-   "y": 0.556
-  },
-  {
    "username": "nevillruiter_",
    "x": 0.321,
-   "y": 0.616
+   "y": 0.288
   },
   {
    "username": "melvin.smullers",
    "x": 0.327,
-   "y": 0.676
+   "y": 0.35
   },
   {
    "username": "scottwoltering",
    "x": 0.345,
-   "y": 0.736
+   "y": 0.412
   },
   {
    "username": "loran_appel",
    "x": 0.319,
-   "y": 0.796
+   "y": 0.474
+  },
+  {
+   "username": "driessen.bjorn",
+   "x": 0.338,
+   "y": 0.599
+  }
+ ],
+ "2": [
+  {
+   "username": "driessen.bjorn",
+   "x": 0.164,
+   "y": 0.316
+  },
+  {
+   "username": "pieter_werner21",
+   "x": 0.159,
+   "y": 0.354
+  },
+  {
+   "username": "deanjanssens_",
+   "x": 0.168,
+   "y": 0.393
+  },
+  {
+   "username": "nevillruiter_",
+   "x": 0.148,
+   "y": 0.548
+  },
+  {
+   "username": "dennykloeth",
+   "x": 0.154,
+   "y": 0.587
+  },
+  {
+   "username": "melvin.smullers",
+   "x": 0.153,
+   "y": 0.626
   },
   {
    "username": "youp_orsel",
-   "x": 0.309,
-   "y": 0.856
+   "x": 0.137,
+   "y": 0.665
   }
  ]
 }

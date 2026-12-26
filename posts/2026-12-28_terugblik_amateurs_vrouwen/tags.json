@@ -1,49 +1,61 @@
 {
  "1": [
   {
-   "username": "fleur_van_beek",
-   "x": 0.34,
-   "y": 0.376
+   "username": "annesterregolf",
+   "x": 0.411,
+   "y": 0.35
   },
   {
    "username": "rosanneboere",
    "x": 0.342,
-   "y": 0.436
+   "y": 0.412
   },
   {
-   "username": "romybesse_golf",
-   "x": 0.32,
-   "y": 0.496
-  },
-  {
-   "username": "frederique_evers_golf",
-   "x": 0.356,
-   "y": 0.556
-  },
-  {
-   "username": "sophie_korthuijs",
-   "x": 0.352,
-   "y": 0.616
-  },
-  {
-   "username": "sofienooij",
-   "x": 0.31,
-   "y": 0.676
-  },
-  {
-   "username": "lynnvdsluijss",
-   "x": 0.37,
-   "y": 0.736
+   "username": "fleur_van_beek",
+   "x": 0.34,
+   "y": 0.537
   },
   {
    "username": "minouche.rooijmans",
    "x": 0.382,
-   "y": 0.796
+   "y": 0.723
+  }
+ ],
+ "2": [
+  {
+   "username": "rosanneboere",
+   "x": 0.167,
+   "y": 0.316
   },
   {
-   "username": "annesterregolf",
-   "x": 0.411,
-   "y": 0.856
+   "username": "romybesse_golf",
+   "x": 0.147,
+   "y": 0.357
+  },
+  {
+   "username": "frederique_evers_golf",
+   "x": 0.18,
+   "y": 0.399
+  },
+  {
+   "username": "fleur_van_beek",
+   "x": 0.166,
+   "y": 0.481
+  },
+  {
+   "username": "sophie_korthuijs",
+   "x": 0.176,
+   "y": 0.523
+  },
+  {
+   "username": "sofienooij",
+   "x": 0.138,
+   "y": 0.606
+  },
+  {
+   "username": "lynnvdsluijss",
+   "x": 0.193,
+   "y": 0.689
   }
  ]
 }
