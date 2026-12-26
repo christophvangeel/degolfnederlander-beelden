@@ -1,6 +1,11 @@
 {
  "1": [
   {
+   "username": "noa_van_beek",
+   "x": 0.331,
+   "y": 0.288
+  },
+  {
    "username": "annesterregolf",
    "x": 0.411,
    "y": 0.35
@@ -38,6 +43,11 @@
    "y": 0.399
   },
   {
+   "username": "noa_van_beek",
+   "x": 0.158,
+   "y": 0.44
+  },
+  {
    "username": "fleur_van_beek",
    "x": 0.166,
    "y": 0.481
@@ -56,6 +66,16 @@
    "username": "lynnvdsluijss",
    "x": 0.193,
    "y": 0.689
+  },
+  {
+   "username": "golfing_aimee",
+   "x": 0.178,
+   "y": 0.772
+  },
+  {
+   "username": "solinne_golf",
+   "x": 0.163,
+   "y": 0.855
   }
  ]
 }
