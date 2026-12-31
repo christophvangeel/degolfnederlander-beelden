@@ -24,11 +24,11 @@ GitHub-app → deze repo → **Actions** → **Instagram posten** → **Run work
 
 ## Verhaal (story)
 
-Bij elke post komt automatisch een verhaal van 1080x1920: slide 1 met "Nieuwe post" en het account, met alle spelers uit
-`tags.json` vermeld (max. 20). Een verhaal kan via de API geen link, poll of locatie krijgen.
+Bij elke post komt automatisch een verhaal van 1080x1920: slide 1 op een effen achtergrond, zonder extra tekst, met alle
+spelers uit `tags.json` vermeld (max. 20). Een verhaal kan via de API geen link, poll of locatie krijgen.
 
 - Input `verhaal`: `ja` (standaard, meteen na de post), `nee`, of `alleen` (enkel het verhaal, bij een post die al online staat).
-- De proefdraai tekent `jpg/verhaal.jpg` mee. Zelf bekijken: `python3 verhaal.py <postmap> /tmp/verhaal.jpg <account>`.
+- De proefdraai tekent `jpg/verhaal.jpg` mee. Zelf bekijken: `python3 verhaal.py <postmap> /tmp/verhaal.jpg`.
 - Weigert Instagram de tags, dan komt het verhaal er zonder. Lukt het verhaal niet, dan blijft de post staan en geeft de
   run een waarschuwing. Geplaatst = link in `verhaal.txt`, zo komt hetzelfde verhaal nooit twee keer online.
 - Eigen beeld: zet `verhaal.png` (1080x1920) in de postmap. Kleuren staan in `verhaal.json`.
@@ -48,4 +48,4 @@ Zoals bij @degolfbelg (Meta-app `degolfbelg-poster`, API setup with Unified logi
 
 **Instagram-sleutel controleren** draait elke maandag en bij elke push en post niets.
 
-`instagram_post.py`, `verhaal.py`, `tests/` en `fonts/` zijn een kopie van die in degolfbelg-beelden: een verbetering daar komt ook hier.
+`instagram_post.py`, `verhaal.py` en `tests/` zijn een kopie van die in degolfbelg-beelden: een verbetering daar komt ook hier.
