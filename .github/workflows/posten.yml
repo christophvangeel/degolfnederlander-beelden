@@ -11,6 +11,11 @@ on:
         description: "Echt posten (uit = alleen proefdraai)"
         type: boolean
         default: false
+      verhaal:
+        description: "Verhaal (story): ja = na de post, nee = geen, alleen = enkel het verhaal bij een post die al online staat"
+        type: choice
+        options: [ja, nee, alleen]
+        default: ja
 
 permissions:
   contents: write
@@ -28,17 +33,23 @@ jobs:
       # Id van @degolfnederlander (17841444652889578, uit de Meta-app; te overschrijven met de repo-variabele IG_USER_ID).
       IG_USER_ID: ${{ vars.IG_USER_ID || '17841444652889578' }}
       MAP: ${{ inputs.map }}
+      VERHAAL: ${{ inputs.verhaal || 'ja' }}
     steps:
       - uses: actions/checkout@v5
       - run: pip install --quiet pillow
       - name: Al gepost?
         run: |
-          if [ -f "$MAP/gepost.txt" ]; then
+          if [ "$VERHAAL" = alleen ]; then
+            if [ ! -s "$MAP/gepost.txt" ]; then echo "::error::De post staat nog niet online, dus geen verhaal"; exit 1; fi
+            if [ -f "$MAP/verhaal.txt" ]; then echo "::error::Verhaal is al geplaatst: $(cat "$MAP/verhaal.txt")"; exit 1; fi
+          elif [ -f "$MAP/gepost.txt" ]; then
             echo "::error::Deze post staat al online: $(cat "$MAP/gepost.txt")"
             exit 1
           fi
       - name: Proefdraai
-        run: python3 instagram_post.py "$MAP"
+        run: |
+          if [ "$VERHAAL" != alleen ]; then python3 instagram_post.py "$MAP"; fi
+          if [ "$VERHAAL" != nee ]; then python3 instagram_post.py "$MAP" --verhaal; fi
       - name: JPEG's openbaar zetten
         if: ${{ inputs.publiceer }}
         id: jpg
@@ -54,10 +65,26 @@ jobs:
         env:
           BEELD_BASIS_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.jpg.outputs.sha }}/${{ inputs.map }}
         run: |
-          python3 instagram_post.py "$MAP" --publiceer | tee uitvoer.txt
-          test "${PIPESTATUS[0]}" -eq 0
-          # Meteen bewaren, zodat dezelfde post nooit twee keer online gaat.
-          grep '^Gepost:' uitvoer.txt | sed 's/^Gepost: //' > "$MAP/gepost.txt"
-          git add "$MAP/gepost.txt"
-          git commit -m "Gepost: $MAP"
-          git push
+          if [ "$VERHAAL" != alleen ]; then
+            python3 instagram_post.py "$MAP" --publiceer | tee uitvoer.txt
+            test "${PIPESTATUS[0]}" -eq 0
+            # Meteen bewaren, zodat dezelfde post nooit twee keer online gaat.
+            grep '^Gepost:' uitvoer.txt | sed 's/^Gepost: //' > "$MAP/gepost.txt"
+            git add "$MAP/gepost.txt"
+            git commit -m "Gepost: $MAP"
+            git push
+          fi
+          if [ "$VERHAAL" != nee ]; then
+            # Lukt het verhaal niet, dan blijft de post gewoon staan: waarschuwen, niet stoppen.
+            if python3 instagram_post.py "$MAP" --verhaal --publiceer > verhaal_uitvoer.txt 2>&1; then
+              cat verhaal_uitvoer.txt
+              grep '^Verhaal geplaatst:' verhaal_uitvoer.txt | sed 's/^Verhaal geplaatst: //' > "$MAP/verhaal.txt"
+              git add "$MAP/verhaal.txt"
+              git commit -m "Verhaal: $MAP"
+              git push
+            else
+              cat verhaal_uitvoer.txt
+              echo "::warning::Het verhaal is niet geplaatst. Opnieuw proberen: verhaal = alleen"
+              if [ "$VERHAAL" = alleen ]; then exit 1; fi
+            fi
+          fi
