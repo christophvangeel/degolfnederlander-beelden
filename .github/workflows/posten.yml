@@ -12,10 +12,10 @@ on:
         type: boolean
         default: false
       verhaal:
-        description: "Verhaal (story): ja = na de post, nee = geen, alleen = enkel het verhaal bij een post die al online staat"
+        description: "Verhaal (story): nee = geen, ja = ook een verhaal na de post, alleen = enkel het verhaal bij een post die al online staat"
         type: choice
-        options: [ja, nee, alleen]
-        default: ja
+        options: [nee, ja, alleen]
+        default: nee
 
 permissions:
   contents: write
@@ -33,7 +33,7 @@ jobs:
       # Id van @degolfnederlander (17841444652889578, uit de Meta-app; te overschrijven met de repo-variabele IG_USER_ID).
       IG_USER_ID: ${{ vars.IG_USER_ID || '17841444652889578' }}
       MAP: ${{ inputs.map }}
-      VERHAAL: ${{ inputs.verhaal || 'ja' }}
+      VERHAAL: ${{ inputs.verhaal || 'nee' }}
     steps:
       - uses: actions/checkout@v5
       - run: pip install --quiet pillow
